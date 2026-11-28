@@ -74,11 +74,14 @@ function frame(now) {
 
   if (!breath.active) {
     updatePuzzle(puzzle, dt);
-    updateDim(dim, puzzle.settledCount, dt);
     if (puzzle.allSettled && puzzle.stillness > CONFIG.stillnessBeforeBreath) {
       startBreath(breath);
     }
   }
+  // The night keeps deepening (and the pad keeps quieting) through the
+  // breathing cue — dimming must not freeze at whatever level it reached
+  // when the last star settled, or the final volume never reaches its whisper.
+  updateDim(dim, puzzle.settledCount, dt);
   updateBreath(breath, dt);
   updateAmbient(ambient, dimmedVolume(dim), dt);
   render(renderer, puzzle, dim, breath, time);

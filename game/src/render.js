@@ -10,9 +10,9 @@ import { breathWords } from './breath.js';
 const W = 1280;
 const H = 720;
 const CX = 640;
-const CY = 380;
+const CY = 310;
 const WHEEL_R = 235;
-const SOCKET_R = 292;
+const SOCKET_R = 250;
 
 // Tiny background stars, fixed so the sky never shimmers or moves.
 const SKY_STARS = [];
@@ -166,14 +166,15 @@ export function render(renderer, puzzle, dim, breath, time) {
     ctx.fillStyle = PALETTE.star;
     ctx.fill();
     ctx.restore();
-    // A settled star keeps its name beside it, softly.
+    // A settled star keeps its name above it, softly — never below,
+    // so the lowest star's name can never reach the page's text lines.
     if (star.settled) {
       ctx.save();
       ctx.globalAlpha = 0.8;
       ctx.fillStyle = PALETTE.textDim;
       ctx.font = '15px system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(STAR_NAMES[star.index], x, y + 44);
+      ctx.fillText(STAR_NAMES[star.index], x, y - 44);
       ctx.restore();
     }
   }

@@ -61,10 +61,13 @@ export function startAmbient(ambient) {
 export function updateAmbient(ambient, volume, dt) {
   if (!ambient.started || !ambient.master || !ambient.context) return;
   ambient.targetVolume = ambient.muted ? 0 : volume;
-  const current = ambient.master.gain.value;
-  // Glide the volume — never a sudden jump.
-  const next = current + (ambient.targetVolume - current) * Math.min(1, 0.5 * dt);
-  ambient.master.gain.setTargetAtTime(next, ambient.context.currentTime, 0.4);
+  // One smooth glide straight to the target: setTargetAtTime with a
+  // half-second time constant is the whole ramp. (The old code first crept
+  // a per-frame target toward the volume and then smoothed toward that
+  // creeping target — the two smoothers multiplied, so the pad rose at only
+  // ~0.0025/s and was still nearly silent a minute into the session.)
+  ambient.master.gain.setTargetAtTime(
+    ambient.targetVolume, ambient.context.currentTime, 0.5);
 }
 
 export function toggleMute(ambient) {

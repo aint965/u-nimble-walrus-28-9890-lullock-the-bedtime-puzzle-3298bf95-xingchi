@@ -5,7 +5,7 @@
 import { startAmbient } from './audio.js';
 
 const CX = 640;
-const CY = 380;
+const CY = 310;
 
 export function attachInput(canvas, puzzle, ambient, onFirstTouch) {
   let dragging = false;
